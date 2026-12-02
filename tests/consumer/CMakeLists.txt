@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.21)
+project(utils-consumer LANGUAGES CXX)
+find_package(fltk-utils 0.1 CONFIG REQUIRED)
+add_executable(consumer ../window_state.cpp)
+target_link_libraries(consumer PRIVATE fltk-utils::fltk-utils)
+enable_testing()
+add_test(NAME installed-window-placement COMMAND consumer "${CMAKE_CURRENT_BINARY_DIR}/preferences")
