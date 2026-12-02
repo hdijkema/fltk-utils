@@ -48,3 +48,21 @@ qualified platform; hardware monitor replacement and non-Windows remain open.
 [Architecture](docs/DEVELOPMENT.md) explains the existing-app reuse and profile
 limitations. [Header design](include/fltk_utils/window_state.h.design.md) documents
 ownership, results and IO boundaries.
+
+## Optional numeric spinner (0.1.1)
+
+OptionalNumber extends native Fl_Spinner; empty is distinct from zero, dot/comma
+edits remain validated and repeat buttons clamp. Silent setters preserve exact
+unedited values beyond display precision. Host code owns units/error/inheritance
+semantics. No custom painting, engine or persistence dependency is added.
+
+```cpp
+#include <fltk_utils/optional_number.h>
+auto* amount = new fltk_utils::OptionalNumber(20,20,110,28,"Points");
+amount->range(0,200); amount->step(.5);
+amount->value(std::nullopt); // Keep/inherit is host policy.
+// After editing: amount->value() returns an optional or throws for invalid text.
+```
+
+See [API contract](include/fltk_utils/optional_number.h.design.md) and
+[implementation](src/optional_number.cpp.design.md).

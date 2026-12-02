@@ -23,3 +23,12 @@ Tests use explicit build-local preference roots, reopen saved data, exercise nat
 maximize while retaining normal dimensions, and reject offscreen/extreme geometry
 by clamping. The installed consumer uses those same public calls. No test reads
 normal app/user document data. See [decision](adr/001-window-placement.md).
+
+## Optional native numbers
+
+The domain-free OptionalNumber reuses Fl_Spinner controls/drawing/resize/keyboard
+routing and changes only numeric meaning/callbacks. Presentation number_/rendered_
+metadata preserves exact setters until an edit, without owning any document.
+Invalid text remains available for host validation. Source/installed tests exercise
+actual embedded callbacks and precision; Typelior supplies dialog/theme captures.
+See [header contract](../include/fltk_utils/optional_number.h.design.md).
