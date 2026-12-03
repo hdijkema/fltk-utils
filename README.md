@@ -4,7 +4,7 @@ Utility classes and generic widgets for FLTK.
 
 The first implemented utility is monitor-profile window placement. It depends only
 on FLTK 1.4.5 and C++17. No JSON, database, docking or platform SDK is required.
-Code is LGPL-2.1-or-later; author Hans Dijkema, hans@dijkewijk.nl.
+Code is LGPL-2.0-only WITH FLTK-exception; author Hans Dijkema, hans@dijkewijk.nl.
 
 ## Use
 
@@ -66,3 +66,12 @@ amount->value(std::nullopt); // Keep/inherit is host policy.
 
 See [API contract](include/fltk_utils/optional_number.h.design.md) and
 [implementation](src/optional_number.cpp.design.md).
+
+## Project license
+
+Original project code is licensed under **LGPL-2.0-only WITH FLTK-exception**, matching
+FLTK's LGPL version 2 plus its exception. See [LICENSE](LICENSE) for the full
+grant and [licensing scope](docs/LICENSING.md) for third-party boundaries.
+
+fltk-utils is based in part on the work of the
+[FLTK project](https://www.fltk.org/).

@@ -12,3 +12,7 @@ raw text after the base mutator changes its input type/content. changed reads th
 edited/exact value for repeat actions, clamps at bounds and notifies once; invalid
 text is retained for host validation. There is no custom drawing or document model.
 Source/installed tests exercise actual child callbacks and precision behavior.
+
+Licensing: the owner-approved project grant is now LGPL-2.0-only WITH FLTK-exception.
+Only the attribution header changes; behavior and API contracts remain unchanged.
+See docs/LICENSING.md for third-party boundaries.
