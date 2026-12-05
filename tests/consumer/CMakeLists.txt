@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 project(utils-consumer LANGUAGES CXX)
-find_package(fltk-utils 0.1.1 CONFIG REQUIRED)
+find_package(fltk-utils 0.2.0 CONFIG REQUIRED)
 add_executable(consumer ../window_state.cpp)
 target_link_libraries(consumer PRIVATE fltk-utils::fltk-utils)
 enable_testing()
@@ -8,3 +8,8 @@ add_test(NAME installed-window-placement COMMAND consumer "${CMAKE_CURRENT_BINAR
 add_executable(number-consumer ../optional_number.cpp)
 target_link_libraries(number-consumer PRIVATE fltk-utils::fltk-utils)
 add_test(NAME installed-optional-number COMMAND number-consumer)
+
+add_executable(size-consumer ../size_grid.cpp)
+target_link_libraries(size-consumer PRIVATE fltk-utils::fltk-utils fltk::images)
+add_test(NAME installed-size-grid COMMAND size-consumer 100 "${CMAKE_CURRENT_BINARY_DIR}/size-grid")
+set_tests_properties(installed-size-grid PROPERTIES TIMEOUT 25 RUN_SERIAL TRUE)

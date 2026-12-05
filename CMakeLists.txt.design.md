@@ -5,3 +5,7 @@ Build/export C++17 static fltk-utils::fltk-utils against installed or already su
 ## Paragraph/architecture increment (2026-12-02)
 
 Add OptionalNumber and its source/installed contract target in SDK 0.1.1. Dependencies remain FLTK/C++17 only; normal builds never download.
+
+## Table flow and insertion increment (2026-12-05)
+
+0.2.0 exports SizeGrid/SizeMenu and adds isolated four-scale native contracts. Images are a test-only dependency.

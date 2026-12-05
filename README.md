@@ -75,3 +75,9 @@ grant and [licensing scope](docs/LICENSING.md) for third-party boundaries.
 
 fltk-utils is based in part on the work of the
 [FLTK project](https://www.fltk.org/).
+
+## Rectangular size picker (0.2.0)
+
+[SizeGrid/SizeMenu API and lifetime contracts](docs/SIZE-GRID.md) document the
+shared picker used by Typelior. Native FLTK menu chrome, keyboard/pointer choices,
+modal restoration and host theme/translation hooks require no additional library.

@@ -32,3 +32,10 @@ metadata preserves exact setters until an edit, without owning any document.
 Invalid text remains available for host validation. Source/installed tests exercise
 actual embedded callbacks and precision; Typelior supplies dialog/theme captures.
 See [header contract](../include/fltk_utils/optional_number.h.design.md).
+
+## Size selection
+
+SizeGrid owns only transient dimensions and primitive paint/input. SizeMenu owns
+a synchronous native popup and restores grab/focus/modal construction state before
+calling the host. Applications own meaning, persistence, theme and translation.
+See [API/lifetime/verification](SIZE-GRID.md).
