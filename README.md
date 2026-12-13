@@ -81,3 +81,6 @@ fltk-utils is based in part on the work of the
 [SizeGrid/SizeMenu API and lifetime contracts](docs/SIZE-GRID.md) document the
 shared picker used by Typelior. Native FLTK menu chrome, keyboard/pointer choices,
 modal restoration and host theme/translation hooks require no additional library.
+
+## Modeless content window (0.3)
+Use `<fltk_utils/modeless_popup.h>` and target `fltk-utils::fltk-utils`. Construct ModelessPopup(width,height), add ordinary heap FLTK children, end(), then popup(shown_owner,root_x,root_y). The application owns the popup; FLTK owns its children. Hide is safe during an action callback; destroy it only after nested menus return. It dismisses on outside press/Escape/owner closure and returns immediately without a nested loop. No application/document dependency is introduced. See docs/MODULES.md for API and native contracts.

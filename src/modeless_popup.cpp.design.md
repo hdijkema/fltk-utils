@@ -1,0 +1,6 @@
+# Modeless popup lifetime and event routing
+ModelessPopup owns its content as ordinary Fl_Double_Window children and tracks the borrowed native owner with Fl_Widget_Tracker. popup positions on the owner's work area, sets FLTK transient ownership through first_window, shows without a modal/grab loop, and registers a scoped pre-dispatch hook plus a 50 ms scoped owner-liveness timeout. The hook forwards ordinary/outside events to the saved host dispatcher (Fl::handle_ if absent); Escape is consumed. Nested native grabs/modal dialogs bypass dismissal. hide unregisters the timeout and restores only a dispatcher it still owns, so a newer nested menu hook is not overwritten. A dormant chained hook remains safe and is not chained to itself when reopened. No host model is retained.
+
+Windows FLTK hide/shows surviving owned nonmodal windows when their owner closes. The guarded show override refuses resurrection after hide cleared the tracked owner; this is qualified by the native owner-close test.
+
+Track and restore the preceding editor focus around initial show. Native children can still receive focus deliberately. The scoped owner timer uses shown(), not generic visible_r(), because native window mapping and widget visibility differ.

@@ -9,3 +9,5 @@ Require SDK 0.1.1 and compile the same OptionalNumber callback/precision fixture
 ## Table flow and insertion increment (2026-12-05)
 
 Installed native size fixture verifies public headers, symbols and popup behavior.
+
+Require fltk-utils 0.3 and compile the same ModelessPopup native contract against installed public headers/exported symbols, alongside the three earlier installed fixtures.

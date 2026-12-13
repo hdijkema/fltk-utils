@@ -39,3 +39,6 @@ SizeGrid owns only transient dimensions and primitive paint/input. SizeMenu owns
 a synchronous native popup and restores grab/focus/modal construction state before
 calling the host. Applications own meaning, persistence, theme and translation.
 See [API/lifetime/verification](SIZE-GRID.md).
+
+## ModelessPopup
+A parent-owned set of ordinary native controls lives in an application-owned popup window. popup(owner,x,y) returns immediately; no modal state or grab is created. A pre-dispatch hook dismisses outside presses while forwarding the same event, preserving editor caret behavior. Nested native grabs/modal dialogs retain their own dispatch. Hide restores only its own hook; dormant chained dispatch is safe to reopen. Track the owner with Fl_Widget_Tracker and a 50 ms scoped timeout. Windows FLTK re-shows owned nonmodal windows on owner hide: the show override refuses this when its tracked owner is absent/hidden, preventing orphan resurrection. Host model/range validation remains separate.

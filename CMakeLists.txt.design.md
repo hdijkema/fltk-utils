@@ -9,3 +9,5 @@ Add OptionalNumber and its source/installed contract target in SDK 0.1.1. Depend
 ## Table flow and insertion increment (2026-12-05)
 
 0.2.0 exports SizeGrid/SizeMenu and adds isolated four-scale native contracts. Images are a test-only dependency.
+
+fltk-utils 0.3 exports ModelessPopup and adds its native contract. The utility remains C++17 and depends only on FLTK; it has no engine, document, ribbon or application dependency. The installed consumer repeats the native modeless fixture.
